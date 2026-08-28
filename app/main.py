@@ -5,7 +5,11 @@ from fastapi import FastAPI
 from starlette.staticfiles import StaticFiles
 from starlette.responses import FileResponse
 
+from app.apis.medical_record_apis import router as medical_record_router
+
 app = FastAPI()
+
+app.include_router(medical_record_router, prefix="/api/v1")
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
